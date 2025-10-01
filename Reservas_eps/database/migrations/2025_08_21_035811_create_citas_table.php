@@ -20,7 +20,7 @@ Schema::create('citas', function (Blueprint $table) {
 
     $table->foreignId('idPaciente')->constrained('pacientes')->onDelete('cascade');
     $table->foreignId('idMedico')->constrained('medicos')->onDelete('cascade');
-    $table->foreignId('idResepcionista')->constrained('resepcionistas')->onDelete('cascade');
+    $table->foreignId('idResepcionista')->constrained('Recepcionistas')->onDelete('cascade');
 
     $table->timestamps();
 });

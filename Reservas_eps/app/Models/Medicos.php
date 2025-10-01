@@ -25,12 +25,12 @@ class Medicos extends Model
     // Relaciones
     public function consultorio()
     {
-        return $this->belongsTo(Consultorios::class, 'id_consultorio');
+        return $this->belongsTo(Consultorios::class, 'idConsultorio');
     }
 
     public function especialidad()
     {
-        return $this->belongsTo(Especialidades::class, 'id_especialidad');
+        return $this->belongsTo(Especialidades::class, 'idEspecialidad');
     }
 
     public function citas()

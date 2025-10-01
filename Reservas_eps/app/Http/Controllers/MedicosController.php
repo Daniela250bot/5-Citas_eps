@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Medicos;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Hash;
 
 class MedicosController extends Controller
 {
@@ -32,7 +33,9 @@ class MedicosController extends Controller
             return response()->json($validator->errors(), 422);
         }
 
-        $medico = Medicos::create($validator->validated());
+        $data = $validator->validated();
+        $data['Password'] = Hash::make($data['Password']);
+        $medico = Medicos::create($data);
         return response()->json($medico, 201);
     }
 
@@ -62,15 +65,19 @@ class MedicosController extends Controller
             'Telefono'        => 'string|max:20',
             'Email'           => 'string|email|max:255|unique:medicos,Email,' . $id,
             'Password'        => 'string|min:6',
-            'id_consultorio'  => 'exists:consultorios,id',
-            'id_especialidad' => 'exists:especialidades,id',
+            'idConsultorio'  => 'exists:consultorios,id',
+            'idEspecialidad' => 'exists:especialidades,id',
         ]);
 
         if ($validator->fails()) {
             return response()->json($validator->errors(), 422);
         }
 
-        $medico->update($validator->validated());
+        $data = $validator->validated();
+        if (isset($data['Password'])) {
+            $data['Password'] = Hash::make($data['Password']);
+        }
+        $medico->update($data);
         return response()->json($medico);
     }
 

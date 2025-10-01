@@ -21,6 +21,6 @@ class Consultorios extends Model
     // Un consultorio tiene varios médicos
     public function medicos()
     {
-        return $this->hasMany(Medicos::class, 'id_consultorio');
+        return $this->hasMany(Medicos::class, 'idConsultorio');
     }
 }

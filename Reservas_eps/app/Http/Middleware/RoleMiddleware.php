@@ -14,11 +14,14 @@ class RoleMiddleware
      * @param  \Closure  $next
      * @param  string  $role  Rol requerido (ej: admin, recepcionista, medico, paciente)
      */
-    public function handle(Request $request, Closure $next, string $role)
+    public function handle(Request $request, Closure $next, string $roles)
     {
         $user = $request->user();
 
-        if (!$user || $user->role !== $role) {
+        $allowedRoles = array_map('strtolower', explode('|', $roles));
+        $userRole = strtolower($user->role);
+
+        if (!$user || !in_array($userRole, $allowedRoles)) {
             return response()->json([
                 'success' => false,
                 'message' => 'Acceso denegado, no tienes permisos suficientes.',

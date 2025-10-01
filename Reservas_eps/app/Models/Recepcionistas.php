@@ -10,18 +10,21 @@ class Recepcionistas extends Model
     use HasFactory;
 
     // Nombre de la tabla
-    protected $table = 'recepcionistas';
+    protected $table = 'Recepcionistas';
 
     // Campos que se pueden asignar masivamente
     protected $fillable = [
-        'nombre',
-        'email',
-        'telefono',
+        'Nombre',
+        'Apellido',
+        'Turno',
+        'Telefono',
+        'Email',
+        'Password',
     ];
 
     // Relación con citas
     public function citas()
     {
-        return $this->hasMany(Citas::class, 'idRecepcionista');
+        return $this->hasMany(Citas::class, 'idResepcionista');
     }
 }

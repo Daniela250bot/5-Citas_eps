@@ -30,15 +30,7 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
     /*
      Rutas exclusivas de ADMIN
     */
-    Route::group(['middleware' => RoleMiddleware::class . ':admin'], function () {
-        // Pacientes
-        Route::post("crearPaciente", [PacientesController::class, "store"]);
-        Route::delete("eliminarPaciente/{id}", [PacientesController::class, "destroy"]);
-
-        // Médicos
-        Route::post("crearMedico", [MedicosController::class, "store"]);
-        Route::delete("eliminarMedico/{id}", [MedicosController::class, "destroy"]);
-
+    Route::group(['middleware' => RoleMiddleware::class . ':Administrador'], function () {
         // Recepcionistas
         Route::post("crearRecepcionista", [RecepcionistasController::class, "store"]);
         Route::delete("eliminarRecepcionista/{id}", [RecepcionistasController::class, "destroy"]);
@@ -47,13 +39,25 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
         Route::post("crearEspecialidad", [EspecialidadesController::class, "store"]);
         Route::delete("eliminarEspecialidad/{id}", [EspecialidadesController::class, "destroy"]);
 
+        // Citas
+        Route::delete("eliminarCita/{id}", [CitasController::class, "destroy"]);
+    });
+
+    /*
+     Rutas para ADMIN y RECEPCIONISTA
+    */
+    Route::group(['middleware' => RoleMiddleware::class . ':Administrador|Recepcionista'], function () {
+        // Pacientes
+        Route::post("crearPaciente", [PacientesController::class, "store"]);
+
+        // Médicos
+        Route::post("crearMedico", [MedicosController::class, "store"]);
+
         // Consultorios
         Route::post("crearConsultorio", [ConsultoriosController::class, "store"]);
-        Route::delete("eliminarConsultorio/{id}", [ConsultoriosController::class, "destroy"]);
 
         // Citas
         Route::post("crearCita", [CitasController::class, "store"]);
-        Route::delete("eliminarCita/{id}", [CitasController::class, "destroy"]);
     });
 
     /*

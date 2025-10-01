@@ -22,7 +22,7 @@ class RecepcionistasController extends Controller
             'Apellido' => 'required|string|max:255',
             'Turno'    => 'required|string|max:50',
             'Telefono' => 'required|string|max:20',
-            'Email'    => 'required|string|email|unique:recepcionistas,Email',
+            'Email'    => 'required|string|email|unique:Recepcionistas,Email',
             'Password' => 'required|string|min:6',
         ]);
 
@@ -61,7 +61,7 @@ class RecepcionistasController extends Controller
             'Apellido' => 'string|max:255',
             'Turno'    => 'string|max:50',
             'Telefono' => 'string|max:20',
-            'Email'    => 'string|email|max:255|unique:recepcionistas,Email,' . $id,
+            'Email'    => 'string|email|max:255|unique:Recepcionistas,Email,' . $id,
             'Password' => 'string|min:6',
         ]);
 

@@ -19,6 +19,6 @@ class Especialidades extends Model
     // Una especialidad tiene varios médicos
     public function medicos()
     {
-        return $this->hasMany(Medicos::class, 'id_especialidad');
+        return $this->hasMany(Medicos::class, 'idEspecialidad');
     }
 }

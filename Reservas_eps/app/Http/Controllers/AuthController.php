@@ -19,7 +19,7 @@ class AuthController extends Controller
             'name'     => 'required|string|max:255',
             'email'    => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:8',
-            'role'     => 'string|in:admin,recepcionista,medico,paciente',
+            'role'     => 'string|in:Administrador,Recepcionista,Medico,Paciente',
         ]);
 
         if ($validator->fails()) {
@@ -52,7 +52,7 @@ class AuthController extends Controller
     public function login(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'email'    => 'required|string|email|max:255',
+            'email'    => 'required|string',
             'password' => 'required|string|min:8',
         ]);
 

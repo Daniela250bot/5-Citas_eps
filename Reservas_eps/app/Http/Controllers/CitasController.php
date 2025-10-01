@@ -11,7 +11,7 @@ class CitasController extends Controller
     public function index()
     {
         // Listar todas las citas con sus relaciones
-        $citas = Citas::all();
+        $citas = Citas::with(['paciente', 'medico', 'recepcionista'])->get();
         return response()->json($citas);
     }
 
@@ -20,7 +20,7 @@ class CitasController extends Controller
         $validator = Validator::make($request->all(), [
             'idPaciente'      => 'required|integer|exists:pacientes,id',
             'idMedico'        => 'required|integer|exists:medicos,id',
-            'idRecepcionista' => 'required|integer|exists:recepcionistas,id',
+            'idResepcionista' => 'required|integer|exists:recepcionistas,id',
             'Fecha_cita'      => 'required|date',
             'Hora'            => 'required|string',
             'Estado'          => 'required|string',
@@ -56,7 +56,7 @@ class CitasController extends Controller
         $validator = Validator::make($request->all(), [
             'idPaciente'      => 'integer|exists:pacientes,id',
             'idMedico'        => 'integer|exists:medicos,id',
-            'idRecepcionista' => 'integer|exists:recepcionistas,id',
+            'idResepcionista' => 'integer|exists:recepcionistas,id',
             'Fecha_cita'      => 'date',
             'Hora'            => 'string',
             'Estado'          => 'string',
