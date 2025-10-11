@@ -29,11 +29,63 @@ class AuthController extends Controller
             ], 422);
         }
 
+        // Redirigir a controladores específicos según el rol
+        $role = $request->role;
+        
+        if ($role === 'Recepcionista') {
+            $recepcionistaController = new \App\Http\Controllers\RecepcionistasController();
+            $recepcionistaData = [
+                'Nombre' => $request->name,
+                'Apellido' => $request->apellido ?? '',
+                'Turno' => $request->turno ?? 'Mañana',
+                'Telefono' => $request->telefono ?? '',
+                'Email' => $request->email,
+                'Password' => $request->password,
+            ];
+            $newRequest = new Request($recepcionistaData);
+            return $recepcionistaController->store($newRequest);
+        }
+        
+        if ($role === 'Medico') {
+            $medicoController = new \App\Http\Controllers\MedicosController();
+            $medicoData = [
+                'Nombre' => $request->name,
+                'Apellido' => $request->apellido ?? '',
+                'Documento' => $request->documento ?? '',
+                'Telefono' => $request->telefono ?? '',
+                'Email' => $request->email,
+                'Password' => $request->password,
+                'idConsultorio' => $request->idConsultorio ?? 1, // valor por defecto
+                'idEspecialidad' => $request->idEspecialidad ?? 1, // valor por defecto
+            ];
+            $newRequest = new Request($medicoData);
+            return $medicoController->store($newRequest);
+        }
+        
+        if ($role === 'Paciente') {
+            $pacienteController = new \App\Http\Controllers\PacientesController();
+            $pacienteData = [
+                'Nombre' => $request->name,
+                'Apellido' => $request->apellido ?? '',
+                'Documento' => $request->documento ?? '',
+                'Telefono' => $request->telefono ?? '',
+                'Email' => $request->email,
+                'Fecha_nacimiento' => $request->fechaNacimiento ?? '1990-01-01',
+                'Genero' => $request->genero ?? 'M', // M o F según enum
+                'RH' => $request->rh ?? 'O+',
+                'Nacionalidad' => $request->nacionalidad ?? 'Colombiana',
+                'Password' => $request->password,
+            ];
+            $newRequest = new Request($pacienteData);
+            return $pacienteController->store($newRequest);
+        }
+
+        // Para Administrador o si no se especifica rol, crear solo en users
         $user = User::create([
             'name'     => $request->name,
             'email'    => $request->email,
             'password' => Hash::make($request->password),
-            'role'     => $request->role, // por defecto "paciente"
+            'role'     => $request->role ?? 'Paciente',
         ]);
 
         $token = $user->createToken('api-token')->plainTextToken;

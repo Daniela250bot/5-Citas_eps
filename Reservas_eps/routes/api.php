@@ -35,12 +35,7 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
         Route::post("crearRecepcionista", [RecepcionistasController::class, "store"]);
         Route::delete("eliminarRecepcionista/{id}", [RecepcionistasController::class, "destroy"]);
 
-        // Especialidades
-        Route::post("crearEspecialidad", [EspecialidadesController::class, "store"]);
-        Route::delete("eliminarEspecialidad/{id}", [EspecialidadesController::class, "destroy"]);
-
-        // Citas
-        Route::delete("eliminarCita/{id}", [CitasController::class, "destroy"]);
+        // Esta ruta se movió al grupo de Admin|Recepcionista|Medico
     });
 
     /*
@@ -52,9 +47,16 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
 
         // Médicos
         Route::post("crearMedico", [MedicosController::class, "store"]);
+        Route::put("actualizarMedico/{id}", [MedicosController::class, "update"]);
+        Route::delete("eliminarMedico/{id}", [MedicosController::class, "destroy"]);
 
         // Consultorios
         Route::post("crearConsultorio", [ConsultoriosController::class, "store"]);
+
+        // Especialidades
+        Route::post("crearEspecialidad", [EspecialidadesController::class, "store"]);
+        Route::put("actualizarEspecialidad/{id}", [EspecialidadesController::class, "update"]);
+        Route::delete("eliminarEspecialidad/{id}", [EspecialidadesController::class, "destroy"]);
 
         // Citas
         Route::post("crearCita", [CitasController::class, "store"]);
@@ -67,11 +69,11 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
     Route::get("listarPacientes", [PacientesController::class, "index"]);
     Route::get("paciente/{id}", [PacientesController::class, "show"]);
     Route::put("actualizarPaciente/{id}", [PacientesController::class, "update"]);
+    Route::delete("eliminarPaciente/{id}", [PacientesController::class, "destroy"]);
 
     // Médicos
     Route::get("listarMedicos", [MedicosController::class, "index"]);
     Route::get("medico/{id}", [MedicosController::class, "show"]);
-    Route::put("actualizarMedico/{id}", [MedicosController::class, "update"]);
 
     // Recepcionistas
     Route::get("listarRecepcionistas", [RecepcionistasController::class, "index"]);
@@ -91,5 +93,10 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
     // Citas
     Route::get("listarCitas", [CitasController::class, "index"]);
     Route::get("cita/{id}", [CitasController::class, "show"]);
-    Route::put("actualizarCita/{id}", [CitasController::class, "update"]);
+    
+    // Admin, Recepcionista y Médico pueden actualizar y eliminar citas
+    Route::group(['middleware' => RoleMiddleware::class . ':Administrador|Recepcionista|Medico'], function () {
+        Route::put("actualizarCita/{id}", [CitasController::class, "update"]);
+        Route::delete("eliminarCita/{id}", [CitasController::class, "destroy"]);
+    });
 });
