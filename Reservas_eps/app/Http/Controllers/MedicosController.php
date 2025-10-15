@@ -14,7 +14,7 @@ class MedicosController extends Controller
     public function index()
     {
         // Listar todos los médicos con sus relaciones
-        $medicos = Medicos::all();
+        $medicos = Medicos::with('especialidad', 'consultorio')->get();
         return response()->json($medicos);
     }
 

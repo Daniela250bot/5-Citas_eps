@@ -35,7 +35,6 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
         Route::post("crearRecepcionista", [RecepcionistasController::class, "store"]);
         Route::delete("eliminarRecepcionista/{id}", [RecepcionistasController::class, "destroy"]);
 
-        // Esta ruta se movió al grupo de Admin|Recepcionista|Medico
     });
 
     /*
@@ -52,6 +51,7 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
 
         // Consultorios
         Route::post("crearConsultorio", [ConsultoriosController::class, "store"]);
+        Route::delete("eliminarConsultorio/{id}", [ConsultoriosController::class, "destroy"]);
 
         // Especialidades
         Route::post("crearEspecialidad", [EspecialidadesController::class, "store"]);

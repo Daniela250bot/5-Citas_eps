@@ -11,7 +11,7 @@ class ConsultoriosController extends Controller
     public function index()
     {
         // Listar todos los consultorios con sus médicos relacionados
-        $consultorios = Consultorios::all();
+        $consultorios = Consultorios::with('medicos')->get();
         return response()->json($consultorios);
     }
 

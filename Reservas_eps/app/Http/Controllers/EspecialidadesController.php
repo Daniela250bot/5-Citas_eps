@@ -11,7 +11,7 @@ class EspecialidadesController extends Controller
     public function index()
     {
         // Listar todas las especialidades con sus médicos relacionados
-        $especialidades = Especialidades::all();
+        $especialidades = Especialidades::with('medicos')->get();
         return response()->json($especialidades);
     }
 
